@@ -1,13 +1,13 @@
 kind = "api"
-previewPath = "/"
-title = "WirfonCloud Website"
+previewPath = "/api"
+title = "WirfonCloud API"
 version = "1.0.0"
 id = "3B4_FFSkEVBkAeYMFRJ2e"
 
 [[services]]
 localPort = 8080
-name = "WirfonCloud Website"
-paths = ["/"]
+name = "WirfonCloud API"
+paths = ["/api"]
 
 [services.development]
 run = "pnpm --filter @workspace/api-server run dev"

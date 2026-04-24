@@ -1,49 +1,59 @@
-# Workspace
+# WirfonCloud Website
 
-## Overview
+Multi-page marketing site for WirfonCloud — a cloud training and consulting company. Tagline: "Let's rule the clouds." Brand color: `#0199ef`.
 
-WirfonCloud — a multi-page corporate website for cloud training and consulting.
+## Architecture
 
-## Stack
+This is a pnpm monorepo with two relevant artifacts:
 
-- **Server**: Node.js + Express 5
-- **Templating**: EJS (with partials for navbar, footer, head, and the floating WhatsApp button)
-- **Static assets**: served from `artifacts/api-server/public/`
-- **Build**: esbuild bundles the server into `dist/index.mjs`. EJS templates and public assets are loaded at runtime from disk.
-- **Brand**: primary color `#0199ef`, dark navy footer `#0a1628`, tagline "Let's rule the clouds".
+1. **`artifacts/wirfoncloud`** (kind: `web`, preview path: `/`) — the public WirfonCloud website. React + Vite SPA with `wouter` for client-side routing. This is the artifact that gets published.
+2. **`artifacts/api-server`** (kind: `api`, preview path: `/api`) — an Express server that exposes `POST /api/contact` and `POST /api/subscribe` for form handling. Optional; the website forms gracefully fall back to a "email us directly" message if the API isn't reachable.
 
-## Project Layout
+A third artifact (`artifacts/mockup-sandbox`) is the workspace's design preview server and is not part of the product.
 
-- `artifacts/api-server/src/app.ts` — Express app with EJS view engine, static file serving, page routes mounted on `/`, and JSON API mounted on `/api`.
-- `artifacts/api-server/src/routes/pages.ts` — All website page routes (`/`, `/about`, `/academy`, `/consultancy`, `/blog`, `/faq`) plus `POST /contact` and `POST /subscribe`.
-- `artifacts/api-server/src/routes/index.ts` — JSON API router (currently exposes `/api/healthz`).
-- `artifacts/api-server/views/` — EJS templates: `home.ejs`, `about.ejs`, `academy.ejs`, `consultancy.ejs`, `blog.ejs`, `faq.ejs`, plus `partials/{head,navbar,footer}.ejs`.
-- `artifacts/api-server/public/style.css` — All site styles (responsive, mobile-first).
-- `artifacts/api-server/public/main.js` — Hero auto-slider, video carousel, accordion, mobile nav toggle, anchor scroll handler with offset for the fixed header.
-- `artifacts/api-server/public/images/` — Drop the JPG image files here (see `images/README.md` for the expected filenames).
+## Pages
 
-## Image Assets (user-uploaded)
+- `/` — Home (hero auto-slider, two-col intro sections, testimonial video carousel, partner logos, CTA)
+- `/about` — About Us with anchor sections: `#who-we-are`, `#our-mission`, `#our-vision`, `#contact`
+- `/academy` — Academy with anchor sections: `#courses`, `#learning-paths`, `#more`
+- `/consultancy` — Consultancy services and testimonials
+- `/blog` — Newsletter signup + LinkedIn banner + latest posts
+- `/faq` — FAQ accordion
 
-The website references these images at `/images/<filename>.jpg`. The user uploads the JPG files manually:
+Every page shares the sticky navbar (with hover dropdowns for Academy and About Us), dark navy footer, and a floating WhatsApp call-to-action button.
 
-- `IMG_20230625_133031_342.jpg` — Academy page banner
-- `shutterstock_1405194650.jpg` — Consultancy page + home consultancy section
-- `phoneshutterstock_133514576.jpg` — Home Academy section
-- `002_blk_girl_shutterstock_2030694452.jpg` — About Us banner
+## Styling
 
-## Placeholders to Replace
+Plain CSS in `artifacts/wirfoncloud/src/index.css`. Custom design system using CSS variables (no Tailwind tokens needed for this site). Inter web font + Font Awesome 6 icons loaded from CDN in `index.html`.
 
-Search for `REPLACE WITH` and `WIRE UP` in the templates. Items include:
+## Brand images
 
-- Real WhatsApp number (`partials/footer.ejs`)
-- Real partner logos and links (`home.ejs`)
-- Discord community link (`academy.ejs`)
-- Real WirfonCloud testimonial YouTube URLs (`home.ejs`, `consultancy.ejs`)
-- Newsletter email automation (e.g., Mailchimp) wiring (`POST /subscribe` in `routes/pages.ts`)
-- Contact form email backend (`POST /contact` in `routes/pages.ts`)
+The site references four photos served from `artifacts/wirfoncloud/public/images/`:
 
-## Key Commands
+- `IMG_20230625_133031_342.jpg` (Academy banner)
+- `shutterstock_1405194650.jpg` (Home + Consultancy hero)
+- `phoneshutterstock_133514576.jpg` (Home: phone with cloud)
+- `002_blk_girl_shutterstock_2030694452.jpg` (About banner)
 
-- `pnpm --filter @workspace/api-server run dev` — local dev (esbuild build + start)
-- `pnpm --filter @workspace/api-server run build` — production build
-- `pnpm run typecheck` — full repo typecheck
+The user uploads these manually. If a file is missing, the two-column image components fall back to a branded gradient placeholder so the layout never breaks.
+
+## Placeholders to replace
+
+- WhatsApp number — `https://wa.me/` in `WhatsAppFloat.tsx`
+- Discord invite — `Academy.tsx` "Join WirfonCloud Community on Discord" link
+- Partner logos — `Home.tsx` "Our Partners" row
+- YouTube testimonial videos — currently use a placeholder video; swap with real videos from `https://www.youtube.com/@wirfoncloud`
+- Blog "Read More" links
+
+## Forms
+
+`/about#contact` and `/blog` POST to `/api/contact` and `/api/subscribe` respectively. The `api-server` artifact serves these endpoints. Both forms render a success or error banner on the page; on failure the user is invited to email `contact@wirfoncloud.com` directly.
+
+## Deployment
+
+Publish the `wirfoncloud` artifact through the publish flow. The static SPA is built by Vite to `artifacts/wirfoncloud/dist/public/`.
+
+## Workflows
+
+- `artifacts/api-server: WirfonCloud API` — runs the Express API on port 8080.
+- `artifacts/wirfoncloud: web` — runs the Vite dev server. This is the workflow that powers the preview pane.
