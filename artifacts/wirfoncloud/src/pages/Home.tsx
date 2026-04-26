@@ -4,9 +4,10 @@ import VideoCarousel from "@/components/VideoCarousel";
 import TwoColImage from "@/components/TwoColImage";
 
 const testimonials = [
-  { src: "https://www.youtube.com/embed/dQw4w9WgXcQ", title: "Testimonial 1", caption: "Client Testimonial 1" },
-  { src: "https://www.youtube.com/embed/dQw4w9WgXcQ", title: "Testimonial 2", caption: "Client Testimonial 2" },
-  { src: "https://www.youtube.com/embed/dQw4w9WgXcQ", title: "Testimonial 3", caption: "Client Testimonial 3" },
+  { src: "https://www.youtube.com/embed/aByknzTTOaY", title: "AWS Deep Dive on Amazon S3", caption: "AWS Deep Dive on Amazon S3" },
+  { src: "https://www.youtube.com/embed/n4qHUXrRcds", title: "AWS re:Invent Recap", caption: "AWS re:Invent Recap at WirfonCloud" },
+  // REPLACE WITH THIRD TESTIMONIAL VIDEO
+  { src: "https://www.youtube.com/embed/aByknzTTOaY", title: "WirfonCloud Testimonial", caption: "WirfonCloud Client Story" },
 ];
 
 export default function Home() {

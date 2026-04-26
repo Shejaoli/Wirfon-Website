@@ -48,7 +48,7 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="container footer-bottom-row">
-          <span>&copy; 2025 WirfonCloud. All rights reserved.</span>
+          <span>&copy; 2026 WirfonCloud. All rights reserved.</span>
           <a href="mailto:contact@wirfoncloud.com">contact@wirfoncloud.com</a>
         </div>
       </div>
