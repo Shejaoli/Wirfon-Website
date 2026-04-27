@@ -7,7 +7,12 @@ Multi-page marketing site for WirfonCloud — a cloud training and consulting co
 This is a pnpm monorepo with two relevant artifacts:
 
 1. **`artifacts/wirfoncloud`** (kind: `web`, preview path: `/`) — the public WirfonCloud website. React + Vite SPA with `wouter` for client-side routing. This is the artifact that gets published.
-2. **`artifacts/api-server`** (kind: `api`, preview path: `/api`) — an Express server that exposes `POST /api/contact` and `POST /api/subscribe` for form handling. Optional; the website forms gracefully fall back to a "email us directly" message if the API isn't reachable.
+2. **`artifacts/api-server`** (kind: `api`, preview path: `/api`) — an Express server that exposes:
+   - `POST /api/contact` and `POST /api/subscribe` for form handling
+   - `GET /api/content` to fetch all editable site content (public)
+   - `POST /api/admin/login`, `/admin/logout`, `GET /admin/me` for admin auth (token-based, 24h TTL)
+   - `PUT /api/admin/content` and `POST /api/admin/content/reset` for content management (auth-protected)
+   - Site content is persisted as JSON at `artifacts/api-server/data/site.json` with defaults from `data/site.default.json`. Tokens are stored in-memory (lost on restart).
 
 A third artifact (`artifacts/mockup-sandbox`) is the workspace's design preview server and is not part of the product.
 
@@ -19,6 +24,8 @@ A third artifact (`artifacts/mockup-sandbox`) is the workspace's design preview 
 - `/consultancy` — Consultancy services and testimonials
 - `/blog` — Newsletter signup + LinkedIn banner + latest posts
 - `/faq` — FAQ accordion
+- `/admin/login` — Admin sign-in
+- `/admin` — Admin dashboard (auth-protected) for editing all site content
 
 Every page shares the sticky navbar (with hover dropdowns for Academy and About Us), dark navy footer, and a floating WhatsApp call-to-action button.
 
@@ -52,6 +59,17 @@ The user uploads these manually. If a file is missing, the two-column image comp
 ## Deployment
 
 Publish the `wirfoncloud` artifact through the publish flow. The static SPA is built by Vite to `artifacts/wirfoncloud/dist/public/`.
+
+## Admin
+
+The site is fully content-managed via `/admin`. Sign in with:
+
+- Email: `admin@wirfon.com`
+- Password: `Wirfon-1!2@`
+
+These credentials are hardcoded in `artifacts/api-server/src/lib/auth.ts`. The dashboard has tabs for Hero Slides, Home Page (intro sections, video testimonials, partners, CTA), About, Academy (Fundamentals + Intermediate courses, Learning Paths, "More" CTAs), Consultancy (services + quotes), Blog, FAQ, and Settings (social links, contact info, footer). All content is loaded into the public site via the `SiteProvider` context (`artifacts/wirfoncloud/src/hooks/useSite.tsx`); pages fall back to `DEFAULT_SITE` (in `src/lib/site.ts`) if the API is unreachable.
+
+A "Reset to defaults" button in Settings restores the original content. Inline `**bold**` and `*italic*` markdown is supported in textual fields and rendered via `src/lib/format.tsx`.
 
 ## Workflows
 

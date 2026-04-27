@@ -1,7 +1,11 @@
+import { useSite } from "@/hooks/useSite";
+
 export default function WhatsAppFloat() {
+  const site = useSite();
+  if (!site.social.whatsapp) return null;
   return (
     <a
-      href="https://wa.me/"
+      href={site.social.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float"

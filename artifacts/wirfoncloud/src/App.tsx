@@ -6,9 +6,11 @@ import Academy from "@/pages/Academy";
 import Consultancy from "@/pages/Consultancy";
 import Blog from "@/pages/Blog";
 import FAQ from "@/pages/FAQ";
+import AdminLogin from "@/pages/admin/AdminLogin";
+import AdminDashboard from "@/pages/admin/AdminDashboard";
 import NotFound from "@/pages/not-found";
 
-function Router() {
+function PublicRouter() {
   return (
     <Layout>
       <Switch>
@@ -28,7 +30,12 @@ function App() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return (
     <WouterRouter base={base}>
-      <Router />
+      <Switch>
+        <Route path="/admin/login" component={AdminLogin} />
+        <Route path="/admin" component={AdminDashboard} />
+        <Route path="/admin/:rest*" component={AdminDashboard} />
+        <Route component={PublicRouter} />
+      </Switch>
     </WouterRouter>
   );
 }

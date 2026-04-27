@@ -1,6 +1,8 @@
 import { Link } from "wouter";
+import { useSite } from "@/hooks/useSite";
 
 export default function Footer() {
+  const site = useSite();
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -23,33 +25,41 @@ export default function Footer() {
         <div className="footer-social">
           <h4>Follow Us</h4>
           <ul className="social-icons">
-            <li>
-              <a href="https://www.linkedin.com/company/wirfoncloud/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i className="fa-brands fa-linkedin-in" />
-              </a>
-            </li>
-            <li>
-              <a href="https://twitter.com/JoinWirfonCloud" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                <i className="fa-brands fa-x-twitter" />
-              </a>
-            </li>
-            <li>
-              <a href="https://www.facebook.com/wirfoncloud" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <i className="fa-brands fa-facebook-f" />
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@wirfoncloud" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <i className="fa-brands fa-youtube" />
-              </a>
-            </li>
+            {site.social.linkedin && (
+              <li>
+                <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <i className="fa-brands fa-linkedin-in" />
+                </a>
+              </li>
+            )}
+            {site.social.twitter && (
+              <li>
+                <a href={site.social.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                  <i className="fa-brands fa-x-twitter" />
+                </a>
+              </li>
+            )}
+            {site.social.facebook && (
+              <li>
+                <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <i className="fa-brands fa-facebook-f" />
+                </a>
+              </li>
+            )}
+            {site.social.youtube && (
+              <li>
+                <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                  <i className="fa-brands fa-youtube" />
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
       <div className="footer-bottom">
         <div className="container footer-bottom-row">
-          <span>&copy; 2026 WirfonCloud. All rights reserved.</span>
-          <a href="mailto:contact@wirfoncloud.com">contact@wirfoncloud.com</a>
+          <span>&copy; {site.footer.copyrightYear} WirfonCloud. All rights reserved.</span>
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
         </div>
       </div>
     </footer>
