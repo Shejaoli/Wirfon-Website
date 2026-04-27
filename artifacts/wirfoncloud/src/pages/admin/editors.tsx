@@ -13,6 +13,7 @@ import type {
   VideoSlide,
 } from "@/lib/site";
 import type { AboutSection } from "@/lib/site";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 /* -------------------------------------------------------------------------- */
 /* Generic helpers                                                             */
@@ -237,9 +238,13 @@ export function HomeIntroEditor({
           <>
             <Field label="Title" value={item.title} onChange={(v) => update({ ...item, title: v })} />
             <Area label="Text" value={item.text} onChange={(v) => update({ ...item, text: v })} rows={3} />
-            <Field label="Image URL" value={item.image} onChange={(v) => update({ ...item, image: v })} />
+            <ImageUpload
+              label="Image"
+              value={item.image}
+              onChange={(v) => update({ ...item, image: v })}
+            />
             <Field
-              label="Image fallback label"
+              label="Caption / alt text"
               value={item.fallbackLabel}
               onChange={(v) => update({ ...item, fallbackLabel: v })}
             />
@@ -387,8 +392,8 @@ export function AboutEditor({
   return (
     <>
       <Section title="About page banner" description="The hero block at the top of the About page.">
-        <Field
-          label="Banner image URL"
+        <ImageUpload
+          label="Banner image"
           value={about.bannerImage}
           onChange={(v) => onChange({ ...about, bannerImage: v })}
         />
@@ -492,8 +497,8 @@ export function AcademyEditor({
   return (
     <>
       <Section title="Academy banner">
-        <Field
-          label="Banner image URL"
+        <ImageUpload
+          label="Banner image"
           value={academy.bannerImage}
           onChange={(v) => onChange({ ...academy, bannerImage: v })}
         />
@@ -616,13 +621,13 @@ export function ConsultancyEditor({
   return (
     <>
       <Section title="Consultancy intro">
-        <Field
-          label="Image URL"
+        <ImageUpload
+          label="Image"
           value={consultancy.image}
           onChange={(v) => onChange({ ...consultancy, image: v })}
         />
         <Field
-          label="Image fallback label"
+          label="Caption / alt text"
           value={consultancy.fallbackLabel}
           onChange={(v) => onChange({ ...consultancy, fallbackLabel: v })}
         />
@@ -725,7 +730,11 @@ export function BlogEditor({
                 <Field label="Title" value={p.title} onChange={(v) => update({ ...p, title: v })} />
               </div>
               <Area label="Excerpt" value={p.text} onChange={(v) => update({ ...p, text: v })} rows={3} />
-              <Field label="Image URL" value={p.image} onChange={(v) => update({ ...p, image: v })} />
+              <ImageUpload
+                label="Thumbnail"
+                value={p.image}
+                onChange={(v) => update({ ...p, image: v })}
+              />
             </>
           )}
         />

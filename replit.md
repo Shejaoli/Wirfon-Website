@@ -12,6 +12,8 @@ This is a pnpm monorepo with two relevant artifacts:
    - `GET /api/content` to fetch all editable site content (public)
    - `POST /api/admin/login`, `/admin/logout`, `GET /admin/me` for admin auth (token-based, 24h TTL)
    - `PUT /api/admin/content` and `POST /api/admin/content/reset` for content management (auth-protected)
+   - `POST /api/admin/uploads` (auth-protected) for image uploads — accepts raw image bytes via `Content-Type` header, stores file in `data/uploads/`, returns `{ url: "/api/uploads/<filename>" }`. Allowed types: PNG, JPG, WEBP, GIF, SVG; 10 MB max.
+   - `GET /api/uploads/:filename` to serve uploaded images
    - Site content is persisted as JSON at `artifacts/api-server/data/site.json` with defaults from `data/site.default.json`. Tokens are stored in-memory (lost on restart).
 
 A third artifact (`artifacts/mockup-sandbox`) is the workspace's design preview server and is not part of the product.
@@ -70,6 +72,8 @@ The site is fully content-managed via `/admin`. Sign in with:
 These credentials are hardcoded in `artifacts/api-server/src/lib/auth.ts`. The dashboard has tabs for Hero Slides, Home Page (intro sections, video testimonials, partners, CTA), About, Academy (Fundamentals + Intermediate courses, Learning Paths, "More" CTAs), Consultancy (services + quotes), Blog, FAQ, and Settings (social links, contact info, footer). All content is loaded into the public site via the `SiteProvider` context (`artifacts/wirfoncloud/src/hooks/useSite.tsx`); pages fall back to `DEFAULT_SITE` (in `src/lib/site.ts`) if the API is unreachable.
 
 A "Reset to defaults" button in Settings restores the original content. Inline `**bold**` and `*italic*` markdown is supported in textual fields and rendered via `src/lib/format.tsx`.
+
+All image fields use the `<ImageUpload>` widget (`artifacts/wirfoncloud/src/components/admin/ImageUpload.tsx`) which provides click-to-upload + drag-and-drop. Uploads go to the API server, files live on disk under `artifacts/api-server/data/uploads/`, and the saved URL is `/api/uploads/<random>.<ext>`.
 
 ## Workflows
 

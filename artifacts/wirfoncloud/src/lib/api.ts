@@ -84,6 +84,25 @@ export async function adminSaveContent(data: SiteContent): Promise<{ success: bo
   }
 }
 
+export async function adminUploadImage(file: File): Promise<{ url?: string; error?: string }> {
+  try {
+    const buf = await file.arrayBuffer();
+    const res = await fetch("/api/admin/uploads", {
+      method: "POST",
+      headers: {
+        "Content-Type": file.type || "application/octet-stream",
+        ...authHeaders(),
+      },
+      body: buf,
+    });
+    const json = await res.json();
+    if (!res.ok) return { error: json?.error || "Upload failed" };
+    return { url: json.url as string };
+  } catch {
+    return { error: "Network error" };
+  }
+}
+
 export async function adminResetContent(): Promise<{ success: boolean; data?: SiteContent; error?: string }> {
   try {
     const res = await fetch("/api/admin/content/reset", {

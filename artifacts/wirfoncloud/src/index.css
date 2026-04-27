@@ -1003,3 +1003,89 @@ p { margin: 0 0 1em; color: var(--grey-700); }
   .admin-sidebar.open { transform: translateX(0); }
   .admin-main { padding: 1rem; }
 }
+
+/* Admin image upload */
+.admin-image-upload {
+  position: relative;
+  border: 2px dashed var(--grey-200);
+  border-radius: 10px;
+  background: #fafbfc;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+.admin-image-upload:hover { border-color: var(--brand); background: #f5fbff; }
+.admin-image-upload.is-drag {
+  border-color: var(--brand);
+  background: #e6f4ff;
+}
+.admin-image-upload.has-image {
+  border-style: solid;
+  border-color: var(--grey-200);
+  padding: 0;
+  background: #fff;
+}
+.admin-image-empty {
+  text-align: center;
+  color: var(--grey-500);
+  padding: 1rem;
+}
+.admin-image-empty i {
+  font-size: 1.8rem;
+  color: var(--brand);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.admin-image-empty p { margin: 0.15rem 0; font-size: 0.92rem; color: var(--grey-700); }
+.admin-image-empty p.muted { font-size: 0.78rem; color: var(--grey-500); }
+.admin-image-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.admin-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 30, 60, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.admin-image-upload:hover .admin-image-overlay { opacity: 1; }
+.admin-image-overlay i { margin-right: 0.4rem; }
+.admin-image-busy {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-image-actions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+.admin-image-hint {
+  font-size: 0.78rem;
+  color: var(--grey-500);
+}
+.admin-image-error {
+  font-size: 0.82rem;
+  color: #c33;
+}
